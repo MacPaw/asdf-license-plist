@@ -10,6 +10,12 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
+      - name: Start Wiz sensor
+        if: github.event.pull_request.head.repo.fork != true && github.actor != 'dependabot[bot]'
+        continue-on-error: true
+        uses: wiz-sec-public/wiz-sensor-github-action@2fd38e4d101f185b1deb0c313c0adb0a7efdfe62 # v0.9.6
+        with:
+          token: ${{ secrets.WIZ_SENSOR_TOKEN }}
       - uses: actions/checkout@v7
       - uses: asdf-vm/actions/install@v4
       - run: scripts/lint.bash
@@ -17,6 +23,12 @@ jobs:
   actionlint:
     runs-on: ubuntu-latest
     steps:
+      - name: Start Wiz sensor
+        if: github.event.pull_request.head.repo.fork != true && github.actor != 'dependabot[bot]'
+        continue-on-error: true
+        uses: wiz-sec-public/wiz-sensor-github-action@2fd38e4d101f185b1deb0c313c0adb0a7efdfe62 # v0.9.6
+        with:
+          token: ${{ secrets.WIZ_SENSOR_TOKEN }}
       - uses: actions/checkout@v7
       - name: Check workflow files
         uses: docker://rhysd/actionlint:1.6.27
