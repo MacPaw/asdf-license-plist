@@ -11,7 +11,8 @@ permissions:
 
 jobs:
   release-please:
-    runs-on: ubuntu-latest
+    runs-on:
+      group: github-hosted-static-ip
     steps:
       - name: Start Wiz sensor
         if: github.event.pull_request.head.repo.fork != true && github.actor != 'dependabot[bot]'
